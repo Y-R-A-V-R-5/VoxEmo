@@ -1,0 +1,10 @@
+{
+  "specs": [
+    "chroma-0/12/12"
+  ],
+  "dim_in": 12,
+  "dim_after_filters": 12,
+  "dim_out": 12,
+  "pca": false,
+  "dropped": []
+}

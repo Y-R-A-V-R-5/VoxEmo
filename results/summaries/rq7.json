@@ -1,0 +1,13 @@
+{
+  "id": "RQ7",
+  "research_question": "How does performance change on an unseen dataset?",
+  "motivation": "Deployment data differ from training corpora.",
+  "experiment_design": "Train on three corpora, test on the fourth.",
+  "variables": "held-out corpus",
+  "evaluation_metrics": "unseen macro-F1",
+  "results": [],
+  "evidence": [],
+  "interpretation": "LODO was not executed.",
+  "conclusion": "Inconclusive",
+  "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured. Hypothesis: unseen-corpus macro-F1 is more than 0.02 below in-domain test macro-F1."
+}

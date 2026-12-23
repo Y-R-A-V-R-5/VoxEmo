@@ -1,0 +1,41 @@
+# ---- Dataset locations (override per machine in configs/local.yaml, which is git-ignored) ----
+raw_root: data/raw
+metadata_dir: data/metadata
+
+datasets:                       # inclusion/exclusion switch per corpus
+  RAVDESS: {dir: RAVDESS, enabled: true, kaggle: uwrfkaggler/ravdess-emotional-speech-audio}
+  SAVEE:   {dir: SAVEE,   enabled: true, kaggle: ejlok1/surrey-audiovisual-expressed-emotion-savee}
+  TESS:    {dir: TESS,    enabled: true, kaggle: ejlok1/toronto-emotional-speech-set-tess}
+  CREMA-D: {dir: CREMA-D, enabled: true, kaggle: ejlok1/cremad}
+
+# ---- Common emotion taxonomy ----
+# Only emotions present in ALL corpora are kept by default.
+#   surprised -> absent from CREMA-D; calm -> RAVDESS only.
+# To use them anyway, add them here (and accept that they are single-corpus classes),
+# or map calm -> neutral in label_mapping below.
+label_set: [angry, disgust, fearful, happy, neutral, sad]
+
+# Adapter-normalised raw label -> common label. null (or missing) => sample excluded.
+label_mapping:
+  RAVDESS: {neutral: neutral, calm: null, happy: happy, sad: sad, angry: angry, fearful: fearful, disgust: disgust, surprised: surprised}
+  SAVEE:   {neutral: neutral, happy: happy, sad: sad, angry: angry, fearful: fearful, disgust: disgust, surprised: surprised}
+  TESS:    {neutral: neutral, happy: happy, sad: sad, angry: angry, fearful: fearful, disgust: disgust, surprised: surprised}
+  CREMA-D: {neutral: neutral, happy: happy, sad: sad, angry: angry, fearful: fearful, disgust: disgust}
+
+# RAVDESS contains speech (vocal channel 01) and song (02). SER here uses speech only.
+ravdess_vocal_channels: [1]
+
+# ---- File-level quality control ----
+validation:
+  min_duration_sec: 0.3
+  silence_peak_threshold: 1.0e-4    # peak amplitude below this => silent file
+  drop_duplicates: true             # identical bytes (md5): keep first, drop the rest
+  n_jobs: -1
+
+# ---- Splitting ----
+split:
+  mode: speaker_independent         # speaker_independent | kfold | random (random = LEAKY)
+  seed: 42                          # seed of the speaker split ONLY: one fixed split for every experiment;
+                                    # the training seed (per run) never changes who is in train/val/test
+  val_speaker_fraction: 0.15        # applied per dataset, by speaker
+  test_speaker_fraction: 0.15

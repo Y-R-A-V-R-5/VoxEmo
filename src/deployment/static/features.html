@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SER Lab · Voice features</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div id="hero"></div>
+<main id="main"></main>
+<script src="/static/app.js"></script>
+<script>
+nav("/features");
+getJSON("/api/model").then(({features: f}) => {
+  const main = $("main"), fr = f.framing, red = f.reduction, usedFamilies = new Set(f.used.map((u) => u.family));
+  $("hero").replaceWith(hero("Voice features and coefficients", "Raw audio is a long list of pressure samples. The model sees a few hundred numbers per frame that summarise how the voice sounds."));
+  main.append(el("div", {class: "card"}, el("h2", {}, "From audio to model input"),
+    el("div", {class: "steps"},
+      [["Audio file", "any rate, any channels"], ["Resample", fr.sample_rate + " Hz mono"], ["Trim + normalise", fr.trim_silence ? "silence trimmed, peak " + fr.normalize : "peak " + fr.normalize],
+       ["Fixed length", fr.clip_seconds + " s"], ["Frames", `${fr.window_ms} ms window, every ${fr.hop_ms} ms`], ["Features", f.used.length + " famil" + (f.used.length === 1 ? "y" : "ies")],
+       ["Scale / reduce", `${red.dim_in ?? "?"} → ${red.dim_out} columns`], ["Neural network", "one prediction"]]
+        .flatMap(([t, s], i, arr) => [el("div", {class: "step"}, t, el("small", {}, s)), i < arr.length - 1 ? el("span", {class: "arrow"}, "→") : null]))));
+
+  main.append(el("h2", {style: "margin:1.6rem 0 .8rem"}, "Features this model uses"));
+  for (const u of f.used) {
+    const strip = u.sliced ? el("div", {}, el("div", {class: "strip"}, Array.from({length: u.total}, (_, i) => el("i", {class: i >= u.start && i < u.stop ? "on" : "", title: String(i)}))),
+      el("small", {class: "muted"}, `${u.total} computed (0 … ${u.total - 1}) · kept ${u.start} … ${u.stop - 1} (${u.dims}) · written ${u.label}`)) : el("small", {class: "muted"}, `Fixed set of ${u.dims} values per frame, no coefficient choice.`);
+    main.append(el("div", {class: "card"}, el("h3", {}, u.title, el("span", {class: "pill", style: "margin-left:.6rem"}, u.label), el("span", {class: "pill"}, u.dims + " dims")),
+      el("p", {class: "muted", style: "margin:.1rem 0 .5rem"}, u.short), strip,
+      el("div", {class: "grid", style: "margin-top:.8rem"},
+        el("div", {}, el("b", {}, "What it measures"), el("p", {style: "margin:.2rem 0"}, u.measures)),
+        el("div", {}, el("b", {}, "How it is computed"), el("p", {style: "margin:.2rem 0"}, u.how)),
+        el("div", {}, el("b", {}, "Why it helps for emotion"), el("p", {style: "margin:.2rem 0"}, u.emotion)))));
+  }
+  const dropped = red.dropped || [];
+  main.append(el("div", {class: "card"}, el("h2", {}, "Redundancy reduction"),
+    el("p", {}, `Columns before reduction: ${red.dim_in ?? "?"}. After filters: ${red.dim_after_filters ?? "–"}. Fed to the network: ${red.dim_out}.`),
+    el("dl", {}, Object.entries(red.transform).filter(([, v]) => v != null && v !== false).flatMap(([k, v]) => [el("dt", {}, k.replaceAll("_", " ")), el("dd", {}, String(v))])),
+    dropped.length ? el("div", {style: "margin-top:.8rem"}, el("b", {}, `Dropped as redundant (${dropped.length}): `), dropped.map((n) => el("span", {class: "pill"}, n))) : el("p", {class: "muted"}, "No columns were dropped by a correlation or variance filter.")));
+  main.append(el("h2", {style: "margin:1.6rem 0 .8rem"}, "All feature families in this project"),
+    el("div", {class: "grid"}, f.available.map((a) => el("div", {class: "card", style: "margin:0"}, el("h3", {}, a.title, usedFamilies.has(a.family) ? el("span", {class: "pill", style: "margin-left:.5rem"}, "used") : null),
+      el("p", {class: "muted", style: "margin:.2rem 0"}, a.short), el("p", {style: "margin:.2rem 0;font-size:.92rem"}, a.measures)))));
+}).catch((e) => ($("main").textContent = "Could not load features: " + e.message));
+</script></body></html>

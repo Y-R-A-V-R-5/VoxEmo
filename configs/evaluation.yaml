@@ -1,0 +1,4 @@
+ece_bins: 10
+top_k: 2
+latency: {warmup: 10, runs: 50}
+per_speaker_metrics: true

@@ -1,0 +1,13 @@
+epochs: 100
+batch_size: 32
+optimizer: {name: adam, lr: 1.0e-3, weight_decay: 0.0}     # adam | adamw | sgd
+scheduler: {name: none}                                     # none | cosine | plateau | step
+#   plateau: {name: plateau, factor: 0.5, patience: 5}
+#   step:    {name: step, step_size: 20, gamma: 0.5}
+label_smoothing: 0.0
+augment: {enabled: false, noise_std: 0.05, time_mask: 0.15, feature_mask: 0.15}
+grad_clip: 1.0              # 0 disables
+class_weights: balanced     # balanced | none
+early_stopping: {monitor: val_macro_f1, mode: max, patience: 15, min_delta: 0.0}   # or val_loss / min
+device: auto                # auto | cpu | cuda
+num_workers: 0

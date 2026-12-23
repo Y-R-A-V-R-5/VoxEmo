@@ -1,0 +1,2 @@
+claim,a,b,verdict,a_macro_f1,b_macro_f1,difference,seeds,speaker_mean_difference,ci95_low,ci95_high,test_speakers,reason
+all5_compact beats single:mel,all5_compact,single:mel,Inconclusive,0.5302467706512674,0.5145672393408893,0.015679531310378025,1,0.03425703646154918,-0.008000399069813046,0.08224150052650217,20,only 1 seed(s); 3 required

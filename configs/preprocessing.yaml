@@ -1,0 +1,9 @@
+sample_rate: 16000          # every file is resampled to this rate
+mono: true
+trim_silence: true
+trim_top_db: 30
+normalize: peak             # peak | none
+duration:
+  target_sec: 3.0
+  crop: center              # how to crop clips longer than target: center | start
+  # clips shorter than target are zero-padded at the end

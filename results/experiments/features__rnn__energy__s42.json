@@ -1,0 +1,162 @@
+{
+  "experiment_id": "rnn__energy__s42",
+  "suite": "features",
+  "seed": 42,
+  "run_summary": {
+    "exp_id": "rnn__energy__s42",
+    "config_key": "rnn__energy",
+    "config_hash": "94b365a1f60b30c61755337937a23cf6e55d0643",
+    "model": "rnn",
+    "seed": 42,
+    "split_seed": 42,
+    "features": "energy",
+    "reduction": "none",
+    "datasets": "RAVDESS+SAVEE+TESS+CREMA-D",
+    "unseen": "",
+    "split_mode": "speaker_independent",
+    "val_macro_f1": 0.40875204049057895,
+    "test_macro_f1": 0.3045227697305681,
+    "test_balanced_accuracy": 0.32814255024481737,
+    "test_accuracy": 0.3301635602890833,
+    "test_uar": 0.32814255024481737,
+    "test_mcc": 0.20776302904990981,
+    "test_roc_auc": 0.7248093603494011,
+    "test_pr_auc": 0.3315150379560951,
+    "test_ece": 0.13601889832249248,
+    "test_macro_f1_ci_low": 0.24898630650228917,
+    "test_macro_f1_ci_high": 0.4092859083662811,
+    "unseen_macro_f1": null,
+    "n_params": 17670,
+    "ckpt_mb": 0.073,
+    "train_time_s": 25.529791000066325,
+    "epochs_run": 34,
+    "best_epoch": 19,
+    "time_to_best_s": 9.511224900255911,
+    "mean_epoch_s": 0.7499946235466803,
+    "time_after_best_s": 15.98859230033122,
+    "feat_dim_in": 2,
+    "feat_dim_out": 2,
+    "variant": "energy",
+    "label": "rnn \u00b7 energy",
+    "family": "energy"
+  },
+  "evaluation_protocol": "speaker_independent",
+  "hyperparameters": {
+    "config.yaml": "data:\n  raw_root: data/raw\n  metadata_dir: data/metadata\n  datasets:\n    RAVDESS:\n      dir: RAVDESS\n      enabled: true\n      kaggle: uwrfkaggler/ravdess-emotional-speech-audio\n    SAVEE:\n      dir: SAVEE\n      enabled: true\n      kaggle: ejlok1/surrey-audiovisual-expressed-emotion-savee\n    TESS:\n      dir: TESS\n      enabled: true\n      kaggle: ejlok1/toronto-emotional-speech-set-tess\n    CREMA-D:\n      dir: CREMA-D\n      enabled: true\n      kaggle: ejlok1/cremad\n  label_set:\n  - angry\n  - disgust\n  - fearful\n  - happy\n  - neutral\n  - sad\n  label_mapping:\n    RAVDESS:\n      neutral: neutral\n      calm: null\n      happy: happy\n      sad: sad\n      angry: angry\n      fearful: fearful\n      disgust: disgust\n      surprised: surprised\n    SAVEE:\n      neutral: neutral\n      happy: happy\n      sad: sad\n      angry: angry\n      fearful: fearful\n      disgust: disgust\n      surprised: surprised\n    TESS:\n      neutral: neutral\n      happy: happy\n      sad: sad\n      angry: angry\n      fearful: fearful\n      disgust: disgust\n      surprised: surprised\n    CREMA-D:\n      neutral: neutral\n      happy: happy\n      sad: sad\n      angry: angry\n      fearful: fearful\n      disgust: disgust\n  ravdess_vocal_channels:\n  - 1\n  validation:\n    min_duration_sec: 0.3\n    silence_peak_threshold: 0.0001\n    drop_duplicates: true\n    n_jobs: -1\n  split:\n    mode: speaker_independent\n    seed: 42\n    val_speaker_fraction: 0.15\n    test_speaker_fraction: 0.15\npreprocessing:\n  sample_rate: 16000\n  mono: true\n  trim_silence: true\n  trim_top_db: 30\n  normalize: peak\n  duration:\n    target_sec: 3.0\n    crop: center\nfeatures:\n  groups:\n  - energy\n  params:\n    n_fft: 1024\n    hop_length: 256\n    n_mfcc: 40\n    n_mels: 64\n    contrast_bands: 5\n    contrast_fmin: 100\n    f0_fmin: 65\n    f0_fmax: 400\n    pyin_frame_length: 1024\n  transform:\n    scale: true\n    variance_threshold: null\n    select_k: null\n    select_score: f_classif\n    corr_threshold: null\n    pca_components: null\n    max_fit_frames: 200000\n  cache_dir: data/features\n  n_jobs: -1\nmodels:\n  baseline: rnn\n  presets:\n    rnn:\n      rnn_type: rnn\n      num_layers: 1\n      bidirectional: false\n      hidden_size: 128\n      dropout: 0.3\n    deep_rnn:\n      rnn_type: rnn\n      num_layers: 3\n      bidirectional: false\n      hidden_size: 128\n      dropout: 0.3\n    bilstm:\n      rnn_type: lstm\n      num_layers: 2\n      bidirectional: true\n      hidden_size: 128\n      dropout: 0.3\n    bigru:\n      rnn_type: gru\n      num_layers: 2\n      bidirectional: true\n      hidden_size: 128\n      dropout: 0.3\n    cnn_bilstm:\n      rnn_type: lstm\n      num_layers: 2\n      bidirectional: true\n      hidden_size: 128\n      dropout: 0.3\n      cnn_channels:\n      - 64\n      - 128\n    cnn_bigru:\n      rnn_type: gru\n      num_layers: 2\n      bidirectional: true\n      hidden_size: 128\n      dropout: 0.3\n      cnn_channels:\n      - 64\n      - 128\n  defaults:\n    pooling: mean\n    cnn_kernel: 3\ntraining:\n  epochs: 100\n  batch_size: 32\n  optimizer:\n    name: adam\n    lr: 0.001\n    weight_decay: 0.0\n  scheduler:\n    name: none\n  label_smoothing: 0.0\n  augment:\n    enabled: false\n    noise_std: 0.05\n    time_mask: 0.15\n    feature_mask: 0.15\n  grad_clip: 1.0\n  class_weights: balanced\n  early_stopping:\n    monitor: val_macro_f1\n    mode: max\n    patience: 15\n    min_delta: 0.0\n  device: auto\n  num_workers: 0\nevaluation:\n  ece_bins: 10\n  top_k: 2\n  latency:\n    warmup: 10\n    runs: 50\n  per_speaker_metrics: true\ndeployment:\n  experiment: selected\n  host: 127.0.0.1\n  port: 8000\n  device: cpu\n  limits:\n    max_upload_mb: 10\n    max_duration_sec: 60\n    min_duration_sec: 0.5\n    allowed_extensions:\n    - .wav\n    - .flac\n    - .ogg\n    - .mp3\nseed: 42\nmodel: rnn\nunseen_datasets: []\ndatasets:\n- RAVDESS\n- SAVEE\n- TESS\n- CREMA-D\nexp_id: rnn__energy__s42\nconfig_key: rnn__energy\nconfig_hash: 94b365a1f60b30c61755337937a23cf6e55d0643\n"
+  },
+  "test_metrics": {
+    "n": 2629,
+    "accuracy": 0.3301635602890833,
+    "balanced_accuracy": 0.32814255024481737,
+    "macro_precision": 0.34318921603064134,
+    "macro_recall": 0.32814255024481737,
+    "macro_f1": 0.3045227697305681,
+    "weighted_f1": 0.3059237706161153,
+    "mcc": 0.20776302904990981,
+    "cohen_kappa": 0.1954826684498222,
+    "log_loss": 1.6135772466659546,
+    "brier": 0.8064367553684271,
+    "ece": 0.13601889832249248,
+    "mean_confidence": 0.45599421858787537,
+    "per_class": {
+      "angry": {
+        "precision": 0.2979452054794521,
+        "recall": 0.7855530474040632,
+        "f1": 0.43202979515828677,
+        "support": 443
+      },
+      "disgust": {
+        "precision": 0.4649859943977591,
+        "recall": 0.3747178329571106,
+        "f1": 0.415,
+        "support": 443
+      },
+      "fearful": {
+        "precision": 0.20398009950248755,
+        "recall": 0.09255079006772009,
+        "f1": 0.12732919254658384,
+        "support": 443
+      },
+      "happy": {
+        "precision": 0.29484029484029484,
+        "recall": 0.2708803611738149,
+        "f1": 0.2823529411764706,
+        "support": 443
+      },
+      "neutral": {
+        "precision": 0.22900763358778625,
+        "recall": 0.14492753623188406,
+        "f1": 0.17751479289940827,
+        "support": 414
+      },
+      "sad": {
+        "precision": 0.5683760683760684,
+        "recall": 0.3002257336343115,
+        "f1": 0.3929098966026588,
+        "support": 443
+      }
+    },
+    "confusion_matrix": [
+      [
+        348,
+        23,
+        7,
+        57,
+        8,
+        0
+      ],
+      [
+        159,
+        166,
+        12,
+        54,
+        28,
+        24
+      ],
+      [
+        230,
+        35,
+        41,
+        63,
+        44,
+        30
+      ],
+      [
+        253,
+        23,
+        15,
+        120,
+        24,
+        8
+      ],
+      [
+        167,
+        23,
+        42,
+        83,
+        60,
+        39
+      ],
+      [
+        11,
+        87,
+        84,
+        30,
+        98,
+        133
+      ]
+    ],
+    "macro_specificity": 0.8659381438898744,
+    "uar": 0.32814255024481737,
+    "pr_auc_macro": 0.3315150379560951,
+    "top2_accuracy": 0.5804488398630658,
+    "roc_auc_ovr_macro": 0.7248093603494011,
+    "macro_f1_ci95": [
+      0.24898630650228917,
+      0.4092859083662811
+    ]
+  },
+  "memory_consumption": "not measured",
+  "python": "3.13.14",
+  "execution_status": "complete"
+}

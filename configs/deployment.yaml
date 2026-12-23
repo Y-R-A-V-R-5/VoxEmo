@@ -1,0 +1,9 @@
+experiment: selected        # "selected" -> artifacts/selected_model.json, or an experiment id
+host: 127.0.0.1
+port: 8000
+device: cpu
+limits:
+  max_upload_mb: 10
+  max_duration_sec: 60
+  min_duration_sec: 0.5
+  allowed_extensions: [".wav", ".flac", ".ogg", ".mp3"]

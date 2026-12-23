@@ -1,0 +1,99 @@
+{
+  "id": "RQ1",
+  "research_question": "Which architecture gives the best balance between recognition performance and computational cost?",
+  "motivation": "A small gain in F1 may not justify more parameters, latency or training time.",
+  "experiment_design": "Same features (mfcc-0/40/40), same speaker-independent split, seeds 42, 123, 26.",
+  "variables": "Architecture",
+  "evaluation_metrics": "Accuracy, macro/weighted-F1, precision, recall, per-class F1, parameters, size, latency, training time.",
+  "results": [
+    {
+      "variant": "cnn_bilstm",
+      "test_macro_f1": 0.5904574610240697,
+      "test_f1_std": NaN,
+      "test_uar": 0.5943946449148138,
+      "test_accuracy": 0.5949030049448459,
+      "val_macro_f1": 0.5495023049921225,
+      "seeds": 1
+    },
+    {
+      "variant": "cnn_bigru",
+      "test_macro_f1": 0.5665311434264629,
+      "test_f1_std": NaN,
+      "test_uar": 0.5684234632119606,
+      "test_accuracy": 0.5694180296690757,
+      "val_macro_f1": 0.55516612921739,
+      "seeds": 1
+    },
+    {
+      "variant": "bigru",
+      "test_macro_f1": 0.5597602408065112,
+      "test_f1_std": NaN,
+      "test_uar": 0.5623075720730053,
+      "test_accuracy": 0.5610498288322556,
+      "val_macro_f1": 0.5480416870446291,
+      "seeds": 1
+    },
+    {
+      "variant": "bilstm",
+      "test_macro_f1": 0.5243889582108702,
+      "test_f1_std": NaN,
+      "test_uar": 0.5239737480143801,
+      "test_accuracy": 0.5230125523012552,
+      "val_macro_f1": 0.5252855512464495,
+      "seeds": 1
+    },
+    {
+      "variant": "deep_rnn",
+      "test_macro_f1": 0.5111845736712848,
+      "test_f1_std": NaN,
+      "test_uar": 0.5222098632148686,
+      "test_accuracy": 0.5203499429440852,
+      "val_macro_f1": 0.5009235695259205,
+      "seeds": 1
+    },
+    {
+      "variant": "rnn",
+      "test_macro_f1": 0.5043125582006023,
+      "test_f1_std": NaN,
+      "test_uar": 0.5098663046204512,
+      "test_accuracy": 0.5074172689235451,
+      "val_macro_f1": 0.4784050535105222,
+      "seeds": 1
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "cnn_bigru beats rnn",
+      "a": "cnn_bigru",
+      "b": "rnn",
+      "verdict": "Inconclusive",
+      "a_macro_f1": 0.5665311434264629,
+      "b_macro_f1": 0.5043125582006023,
+      "difference": 0.062218585225860656,
+      "seeds": 1,
+      "speaker_mean_difference": 0.10072829954841803,
+      "ci95_low": 0.058976367431443376,
+      "ci95_high": 0.14436757643476666,
+      "test_speakers": 20,
+      "reason": "only 1 seed(s); 3 required"
+    },
+    {
+      "claim": "bigru is within 0.02 of cnn_bigru",
+      "a": "bigru",
+      "b": "cnn_bigru",
+      "verdict": "Inconclusive",
+      "a_macro_f1": 0.5597602408065112,
+      "b_macro_f1": 0.5665311434264629,
+      "difference": -0.006770902619951724,
+      "seeds": 1,
+      "speaker_mean_difference": -0.021703942220878705,
+      "ci95_low": -0.0502943594990264,
+      "ci95_high": 0.007839959613783382,
+      "test_speakers": 20,
+      "reason": "only 1 seed(s); 3 required"
+    }
+  ],
+  "interpretation": "cnn_bigru beats rnn: difference +0.062, Inconclusive (only 1 seed(s); 3 required). bigru is within 0.02 of cnn_bigru: difference -0.007, Inconclusive (only 1 seed(s); 3 required).",
+  "conclusion": "Inconclusive",
+  "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured."
+}

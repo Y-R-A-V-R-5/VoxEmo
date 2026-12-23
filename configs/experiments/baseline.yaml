@@ -1,0 +1,6 @@
+# THE BASELINE: bilstm + all 40 MFCC coefficients, pooled speaker-independent split of the 4 corpora.
+name: baseline
+seed: 42
+data: {datasets: [RAVDESS, SAVEE, TESS, CREMA-D], unseen_datasets: []}
+features: {groups: ["mfcc-0/40/40"]}
+model: bilstm

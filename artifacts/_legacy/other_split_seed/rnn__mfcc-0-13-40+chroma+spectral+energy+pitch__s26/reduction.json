@@ -1,0 +1,14 @@
+{
+  "specs": [
+    "mfcc-0/13/40",
+    "chroma-0/12/12",
+    "spectral",
+    "energy",
+    "pitch"
+  ],
+  "dim_in": 39,
+  "dim_after_filters": 39,
+  "dim_out": 39,
+  "pca": false,
+  "dropped": []
+}

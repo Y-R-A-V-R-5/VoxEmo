@@ -1,0 +1,22 @@
+name: tuned_rnn
+tag: tuned
+model: rnn
+training:
+  optimizer:
+    name: adamw
+    lr: 0.00037507963596256056
+    weight_decay: 1.2172958098369984e-05
+  scheduler:
+    name: plateau
+    factor: 0.5
+    patience: 5
+  batch_size: 32
+  label_smoothing: 0.02809345096873808
+  augment:
+    enabled: true
+models:
+  presets:
+    rnn:
+      hidden_size: 256
+      num_layers: 3
+      dropout: 0.17948627261366898

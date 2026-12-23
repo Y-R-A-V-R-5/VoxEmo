@@ -1,0 +1,9 @@
+RQ,question,conclusion
+RQ1,Which architecture best balances performance and computational efficiency?,Inconclusive
+RQ2,Do acoustic feature families contribute differently to SER?,Inconclusive
+RQ3,Does increasing coefficient count consistently improve recognition?,Inconclusive
+RQ4,Does combining feature families improve recognition?,Inconclusive
+RQ5,Can redundant features be removed without substantial loss?,Inconclusive
+RQ6,Does recognition differ across emotions?,Inconclusive
+RQ7,How does performance change on an unseen dataset?,Inconclusive
+RQ8,"Which model best balances performance, complexity and generalisation?",Inconclusive

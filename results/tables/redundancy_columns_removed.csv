@@ -1,0 +1,5 @@
+variant,columns in,after filters,to network,mel,spectral,pitch
+all6_raw,130,130,130,0.0,0.0,0.0
+all6_corr0.90,130,68,68,59.0,2.0,1.0
+all6_pca0.95,130,130,37,0.0,0.0,0.0
+all5_compact,39,39,39,0.0,0.0,0.0

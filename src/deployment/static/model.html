@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SER Lab · Architecture</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div id="hero"></div>
+<main id="main"></main>
+<script src="/static/app.js"></script>
+<script>
+nav("/model");
+const ICON = {input: "IN", cnn: "CNN", rnn: "RNN", pool: "Σ", dropout: "DO", dense: "FC"};
+getJSON("/api/model").then((m) => {
+  const a = m.architecture, perf = m.performance, op = perf?.operational, h = m.history, main = $("main");
+  $("hero").replaceWith(hero(a.family, `Preset “${a.preset}”. ${big(a.n_params)} trainable parameters. Experiment ${m.experiment}.`));
+  main.append(el("div", {class: "grid", style: "margin-bottom:1.2rem"},
+    stat(pct(perf?.test?.macro_f1), "macro-F1 on held-out speakers"), stat(pct(perf?.test?.uar), "UAR (mean per-class recall)"),
+    stat(pct(perf?.unseen?.macro_f1), "macro-F1 on unseen corpus"), stat(secs(op?.train_time_s), "total training time"),
+    stat(secs(op?.time_to_best_s), `time to best epoch (${op?.best_epoch ?? "–"} of ${op?.epochs_run ?? "–"})`),
+    stat(m.profile ? num(m.profile.latency_cpu_ms, 1) + " ms" : "–", "model latency per clip (1 CPU thread)")));
+
+  const total = a.layers.reduce((s, l) => s + l.params, 0) || 1;
+  main.append(el("div", {class: "card"}, el("h2", {}, "How the signal flows"),
+    el("div", {class: "flow"}, a.layers.map((l) => el("div", {class: "block k-" + l.kind},
+      el("div", {class: "ico"}, ICON[l.kind]), el("div", {}, el("h3", {}, l.title), el("small", {}, l.detail)),
+      el("div", {class: "params"}, l.params ? big(l.params) : "", el("div", {class: "track", style: "width:6rem;margin-top:.25rem"},
+        el("div", {class: "bar", style: `width:${100 * l.params / total}%`}))))))));
+  const table = (obj) => el("dl", {}, Object.entries(obj).flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, Array.isArray(v) ? v.join(", ") : v)]));
+  main.append(el("div", {class: "grid"}, el("div", {class: "card"}, el("h2", {}, "Model hyper-parameters"), table(a.hyperparameters)),
+    el("div", {class: "card"}, el("h2", {}, "Training setup"), table(a.training))));
+
+  if (h) {
+    main.append(el("div", {class: "card"}, el("h2", {}, "Training curves"),
+      el("div", {class: "legend"}, el("span", {}, el("i", {class: "dot", style: "background:#6d5efc"}), "train loss"),
+        el("span", {}, el("i", {class: "dot", style: "background:#ec4899"}), "validation loss"), el("span", {}, el("i", {class: "dot", style: "background:#06b6d4"}), "validation macro-F1")),
+      el("canvas", {id: "curves"}),
+      el("p", {class: "muted"}, `Mean epoch ${secs(h.mean_epoch_sec)}. The model checkpoint from epoch ${h.best_epoch} (${secs(h.time_to_best_sec)} in) is the one deployed.`)));
+    const draw = () => drawLines($("curves"), [{values: h.train_loss, color: "#6d5efc"}, {values: h.val_loss, color: "#ec4899"}, {values: h.val_macro_f1, color: "#06b6d4"}], {mark: h.best_epoch - 1});
+    draw(); addEventListener("resize", draw);
+  }
+  if (perf?.per_class) main.append(el("div", {class: "card"}, el("h2", {}, "Per-emotion F1 (held-out speakers)"),
+    Object.entries(perf.per_class).map(([k, v]) => el("div", {class: "row"}, k, el("div", {class: "track"}, el("div", {class: "bar", style: `width:${v.f1 * 100}%`})), pct(v.f1, 0)))));
+  if (perf?.test) main.append(el("div", {class: "card"}, el("h2", {}, "More test metrics"),
+    table({"Accuracy": pct(perf.test.accuracy), "Macro-F1 (95% CI)": `${pct(perf.test.macro_f1)}  [${pct(perf.test.macro_f1_ci95?.[0])}, ${pct(perf.test.macro_f1_ci95?.[1])}]`,
+      "Matthews corr.": num(perf.test.mcc), "ROC-AUC (one-vs-rest)": num(perf.test.roc_auc_ovr_macro), "Calibration error (ECE)": num(perf.test.ece), "Test clips": perf.test.n})));
+}).catch((e) => ($("main").textContent = "Could not load model info: " + e.message));
+</script></body></html>

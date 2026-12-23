@@ -1,0 +1,30 @@
+# Frame-level feature groups are concatenated along the feature axis -> (time, dim).
+# Six feature families: mfcc, mel, chroma, spectral, energy, pitch   (extras: mfcc_delta, mfcc_delta2, voice_quality)
+# Coefficient slice:  name-x/y/N  = keep indices x..y-1 of N computed, e.g. mfcc-0/13/40, mel-0/32/64.
+# BASELINE features: all 40 MFCC coefficients.
+groups: [mfcc-0/40/40]
+
+params:
+  n_fft: 1024
+  hop_length: 256
+  n_mfcc: 40
+  n_mels: 64                # mel filterbank for mfcc and for the 'mel' group
+  contrast_bands: 5
+  contrast_fmin: 100
+  f0_fmin: 65
+  f0_fmax: 400
+  pyin_frame_length: 1024
+  # voice_quality needs `pip install praat-parselmouth`; utterance-level, broadcast over time
+
+# Fitted on TRAIN data only (inside FeaturePipeline); all optional.
+transform:
+  scale: true
+  variance_threshold: null  # e.g. 0.01
+  select_k: null            # keep top-k channels
+  select_score: f_classif   # f_classif | mutual_info
+  corr_threshold: null      # e.g. 0.95: drop columns correlated above this with an earlier kept column
+  pca_components: null      # int, or float in (0,1) for explained variance
+  max_fit_frames: 200000    # frames subsampled for fitting transforms
+
+cache_dir: data/features
+n_jobs: -1

@@ -1,0 +1,3 @@
+claim,a,b,verdict,a_macro_f1,b_macro_f1,difference,seeds,speaker_mean_difference,ci95_low,ci95_high,test_speakers,reason
+cnn_bigru beats rnn,cnn_bigru,rnn,Inconclusive,0.5665311434264629,0.5043125582006023,0.062218585225860656,1,0.10072829954841803,0.058976367431443376,0.14436757643476666,20,only 1 seed(s); 3 required
+bigru is within 0.02 of cnn_bigru,bigru,cnn_bigru,Inconclusive,0.5597602408065112,0.5665311434264629,-0.006770902619951724,1,-0.021703942220878705,-0.0502943594990264,0.007839959613783382,20,only 1 seed(s); 3 required

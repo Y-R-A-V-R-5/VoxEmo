@@ -1,0 +1,10 @@
+{
+  "specs": [
+    "mel-0/16/64"
+  ],
+  "dim_in": 16,
+  "dim_after_filters": 16,
+  "dim_out": 16,
+  "pca": false,
+  "dropped": []
+}

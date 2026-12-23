@@ -1,0 +1,9 @@
+RQ,question,conclusion
+RQ1,Which architecture gives the best balance between recognition performance and computational cost?,Inconclusive
+RQ2,"Do feature families contribute differently to recognition, and does that differ by emotion and corpus?",Inconclusive
+RQ3,"Do model architectures differ in accuracy, efficiency, and per-emotion/per-corpus generalization?",Inconclusive
+RQ4,Does combining feature families improve recognition?,Inconclusive
+RQ5,Can redundant features be removed without substantial loss?,Inconclusive
+RQ6,Does recognition differ across emotions?,Inconclusive
+RQ7,How does performance change on an unseen dataset?,Inconclusive
+RQ8,"Which model best balances performance, complexity and generalisation?",Inconclusive

@@ -1,0 +1,15 @@
+# Named architecture presets. One class (SequenceClassifier) builds all of them.
+# Select with `model: <preset>` in an experiment file or `--model` on the CLI.
+baseline: rnn               # BASELINE = this model + features mfcc-0/40/40; every suite is compared to it
+presets:
+  rnn:        {rnn_type: rnn,  num_layers: 1, bidirectional: false, hidden_size: 128, dropout: 0.3}   # basic SimpleRNN  <- baseline
+  deep_rnn:   {rnn_type: rnn,  num_layers: 3, bidirectional: false, hidden_size: 128, dropout: 0.3}   # deep SimpleRNN
+  bilstm:     {rnn_type: lstm, num_layers: 2, bidirectional: true,  hidden_size: 128, dropout: 0.3}
+  bigru:      {rnn_type: gru,  num_layers: 2, bidirectional: true,  hidden_size: 128, dropout: 0.3}
+  cnn_bilstm: {rnn_type: lstm, num_layers: 2, bidirectional: true,  hidden_size: 128, dropout: 0.3, cnn_channels: [64, 128]}
+  cnn_bigru:  {rnn_type: gru,  num_layers: 2, bidirectional: true,  hidden_size: 128, dropout: 0.3, cnn_channels: [64, 128]}
+# Li-GRU and attention pooling are still available in SequenceClassifier (rnn_type: ligru, pooling: attention);
+# add a preset here if you want to test them.
+defaults:
+  pooling: mean             # mean | last | attention ("last" reads the state after zero-padding)
+  cnn_kernel: 3

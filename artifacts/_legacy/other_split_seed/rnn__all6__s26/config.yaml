@@ -1,0 +1,214 @@
+data:
+  raw_root: data/raw
+  metadata_dir: data/metadata
+  datasets:
+    RAVDESS:
+      dir: RAVDESS
+      enabled: true
+      kaggle: uwrfkaggler/ravdess-emotional-speech-audio
+    SAVEE:
+      dir: SAVEE
+      enabled: true
+      kaggle: ejlok1/surrey-audiovisual-expressed-emotion-savee
+    TESS:
+      dir: TESS
+      enabled: true
+      kaggle: ejlok1/toronto-emotional-speech-set-tess
+    CREMA-D:
+      dir: CREMA-D
+      enabled: true
+      kaggle: ejlok1/cremad
+  label_set:
+  - angry
+  - disgust
+  - fearful
+  - happy
+  - neutral
+  - sad
+  label_mapping:
+    RAVDESS:
+      neutral: neutral
+      calm: null
+      happy: happy
+      sad: sad
+      angry: angry
+      fearful: fearful
+      disgust: disgust
+      surprised: surprised
+    SAVEE:
+      neutral: neutral
+      happy: happy
+      sad: sad
+      angry: angry
+      fearful: fearful
+      disgust: disgust
+      surprised: surprised
+    TESS:
+      neutral: neutral
+      happy: happy
+      sad: sad
+      angry: angry
+      fearful: fearful
+      disgust: disgust
+      surprised: surprised
+    CREMA-D:
+      neutral: neutral
+      happy: happy
+      sad: sad
+      angry: angry
+      fearful: fearful
+      disgust: disgust
+  ravdess_vocal_channels:
+  - 1
+  validation:
+    min_duration_sec: 0.3
+    silence_peak_threshold: 0.0001
+    drop_duplicates: true
+    n_jobs: -1
+  split:
+    mode: speaker_independent
+    seed: 42
+    val_speaker_fraction: 0.15
+    test_speaker_fraction: 0.15
+preprocessing:
+  sample_rate: 16000
+  mono: true
+  trim_silence: true
+  trim_top_db: 30
+  normalize: peak
+  duration:
+    target_sec: 3.0
+    crop: center
+features:
+  groups:
+  - mfcc-0/40/40
+  - mel-0/64/64
+  - chroma-0/12/12
+  - spectral
+  - energy
+  - pitch
+  params:
+    n_fft: 1024
+    hop_length: 256
+    n_mfcc: 40
+    n_mels: 64
+    contrast_bands: 5
+    contrast_fmin: 100
+    f0_fmin: 65
+    f0_fmax: 400
+    pyin_frame_length: 1024
+  transform:
+    scale: true
+    variance_threshold: null
+    select_k: null
+    select_score: f_classif
+    corr_threshold: null
+    pca_components: null
+    max_fit_frames: 200000
+  cache_dir: data/features
+  n_jobs: -1
+models:
+  baseline: rnn
+  presets:
+    rnn:
+      rnn_type: rnn
+      num_layers: 1
+      bidirectional: false
+      hidden_size: 128
+      dropout: 0.3
+    deep_rnn:
+      rnn_type: rnn
+      num_layers: 3
+      bidirectional: false
+      hidden_size: 128
+      dropout: 0.3
+    bilstm:
+      rnn_type: lstm
+      num_layers: 2
+      bidirectional: true
+      hidden_size: 128
+      dropout: 0.3
+    bigru:
+      rnn_type: gru
+      num_layers: 2
+      bidirectional: true
+      hidden_size: 128
+      dropout: 0.3
+    cnn_bilstm:
+      rnn_type: lstm
+      num_layers: 2
+      bidirectional: true
+      hidden_size: 128
+      dropout: 0.3
+      cnn_channels:
+      - 64
+      - 128
+    cnn_bigru:
+      rnn_type: gru
+      num_layers: 2
+      bidirectional: true
+      hidden_size: 128
+      dropout: 0.3
+      cnn_channels:
+      - 64
+      - 128
+  defaults:
+    pooling: mean
+    cnn_kernel: 3
+training:
+  epochs: 100
+  batch_size: 32
+  optimizer:
+    name: adam
+    lr: 0.001
+    weight_decay: 0.0
+  scheduler:
+    name: none
+  label_smoothing: 0.0
+  augment:
+    enabled: false
+    noise_std: 0.05
+    time_mask: 0.15
+    feature_mask: 0.15
+  grad_clip: 1.0
+  class_weights: balanced
+  early_stopping:
+    monitor: val_macro_f1
+    mode: max
+    patience: 15
+    min_delta: 0.0
+  device: auto
+  num_workers: 0
+evaluation:
+  ece_bins: 10
+  top_k: 2
+  latency:
+    warmup: 10
+    runs: 50
+  per_speaker_metrics: true
+deployment:
+  experiment: selected
+  host: 127.0.0.1
+  port: 8000
+  device: cpu
+  limits:
+    max_upload_mb: 10
+    max_duration_sec: 60
+    min_duration_sec: 0.5
+    allowed_extensions:
+    - .wav
+    - .flac
+    - .ogg
+    - .mp3
+name: adhoc
+seed: 26
+model: rnn
+unseen_datasets: []
+datasets:
+- RAVDESS
+- SAVEE
+- TESS
+- CREMA-D
+exp_id: rnn__all6__s26
+config_key: rnn__all6
+config_hash: 461c404cd7017562bed78f94cd266f914f20a68d

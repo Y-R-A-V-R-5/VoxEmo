@@ -1,0 +1,5 @@
+{
+  "selection_for_deployment": "cnn_bigru__s42",
+  "best_test_macro_f1": "cnn_bilstm",
+  "lowest_latency": "rnn"
+}

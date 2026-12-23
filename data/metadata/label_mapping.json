@@ -1,0 +1,51 @@
+{
+  "label_set": [
+    "angry",
+    "disgust",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad"
+  ],
+  "label_mapping": {
+    "RAVDESS": {
+      "neutral": "neutral",
+      "calm": null,
+      "happy": "happy",
+      "sad": "sad",
+      "angry": "angry",
+      "fearful": "fearful",
+      "disgust": "disgust",
+      "surprised": "surprised"
+    },
+    "SAVEE": {
+      "neutral": "neutral",
+      "happy": "happy",
+      "sad": "sad",
+      "angry": "angry",
+      "fearful": "fearful",
+      "disgust": "disgust",
+      "surprised": "surprised"
+    },
+    "TESS": {
+      "neutral": "neutral",
+      "happy": "happy",
+      "sad": "sad",
+      "angry": "angry",
+      "fearful": "fearful",
+      "disgust": "disgust",
+      "surprised": "surprised"
+    },
+    "CREMA-D": {
+      "neutral": "neutral",
+      "happy": "happy",
+      "sad": "sad",
+      "angry": "angry",
+      "fearful": "fearful",
+      "disgust": "disgust"
+    }
+  },
+  "ravdess_vocal_channels": [
+    1
+  ]
+}

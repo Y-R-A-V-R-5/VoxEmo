@@ -1,0 +1,10 @@
+{
+  "specs": [
+    "spectral"
+  ],
+  "dim_in": 10,
+  "dim_after_filters": 10,
+  "dim_out": 10,
+  "pca": false,
+  "dropped": []
+}

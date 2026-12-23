@@ -1,0 +1,8 @@
+# Template for your own feature set. Order matters for the correlation filter: earlier features win ties.
+name: custom_example
+seed: 42
+data: {datasets: [RAVDESS, SAVEE, TESS, CREMA-D], unseen_datasets: []}
+features:
+  groups: ["mfcc-0/13/40", "mel-0/32/64", "chroma-0/12/12", "spectral", "energy", "pitch"]
+  transform: {scale: true, corr_threshold: 0.95}
+model: bigru

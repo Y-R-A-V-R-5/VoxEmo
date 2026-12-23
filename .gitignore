@@ -1,0 +1,15 @@
+data/raw/*
+data/processed/*
+data/features/*
+!data/**/.gitkeep
+artifacts/experiments/*
+artifacts/selected_model.json
+logs/*.log
+reports/**/*.png
+configs/local.yaml
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+*.pth
+*.pt

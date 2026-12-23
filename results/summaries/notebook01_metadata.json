@@ -1,0 +1,33 @@
+{
+  "notebook": "01",
+  "sample_rate": 16000,
+  "hop_length": 256,
+  "n_fft": 1024,
+  "preprocessing": {
+    "sample_rate": 16000,
+    "mono": true,
+    "trim_silence": true,
+    "trim_top_db": 30,
+    "normalize": "peak",
+    "duration": {
+      "target_sec": 3.0,
+      "crop": "center"
+    }
+  },
+  "feature_params": {
+    "n_fft": 1024,
+    "hop_length": 256,
+    "n_mfcc": 40,
+    "n_mels": 64,
+    "contrast_bands": 5,
+    "contrast_fmin": 100,
+    "f0_fmin": 65,
+    "f0_fmax": 400,
+    "pyin_frame_length": 1024
+  },
+  "clips_in_manifest": 11311,
+  "clips_sampled_for_statistics": 120,
+  "statistics_seed": 0,
+  "python": "3.13.14",
+  "execution_status": "complete"
+}

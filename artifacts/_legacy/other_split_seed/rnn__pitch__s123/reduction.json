@@ -1,0 +1,10 @@
+{
+  "specs": [
+    "pitch"
+  ],
+  "dim_in": 2,
+  "dim_after_filters": 2,
+  "dim_out": 2,
+  "pca": false,
+  "dropped": []
+}

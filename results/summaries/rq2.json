@@ -1,0 +1,60 @@
+{
+  "id": "RQ2",
+  "research_question": "Do feature families contribute differently to recognition, and does that differ by emotion and corpus?",
+  "motivation": "Shows which information carries emotion and which families may complement each other.",
+  "experiment_design": "Fixed rnn; each family alone; same split and seeds.",
+  "variables": "Feature family",
+  "evaluation_metrics": "Accuracy, macro/weighted-F1, per-emotion F1, training time, extraction time.",
+  "results": {
+    "mfcc-0-40-40": {
+      "val_macro_f1": 0.4784050535105222,
+      "test_macro_f1": 0.5043125582006023,
+      "seeds": 1
+    },
+    "mel-0-64-64": {
+      "val_macro_f1": 0.5018431341547106,
+      "test_macro_f1": 0.5145672393408893,
+      "seeds": 1
+    },
+    "chroma-0-12-12": {
+      "val_macro_f1": 0.3624107633202393,
+      "test_macro_f1": 0.3825013438596358,
+      "seeds": 1
+    },
+    "spectral": {
+      "val_macro_f1": 0.40047381853433944,
+      "test_macro_f1": 0.43342185840811664,
+      "seeds": 1
+    },
+    "energy": {
+      "val_macro_f1": 0.40875204049057895,
+      "test_macro_f1": 0.3045227697305681,
+      "seeds": 1
+    },
+    "pitch": {
+      "val_macro_f1": 0.22612200722447848,
+      "test_macro_f1": 0.2223628282118438,
+      "seeds": 1
+    }
+  },
+  "evidence": [
+    {
+      "claim": "mel-0-64-64 beats pitch",
+      "a": "mel-0-64-64",
+      "b": "pitch",
+      "verdict": "Inconclusive",
+      "a_macro_f1": 0.5145672393408893,
+      "b_macro_f1": 0.2223628282118438,
+      "difference": 0.2922044111290455,
+      "seeds": 1,
+      "speaker_mean_difference": 0.254194991229472,
+      "ci95_low": 0.20045928452514933,
+      "ci95_high": 0.3116288566522414,
+      "test_speakers": 20,
+      "reason": "only 1 seed(s); 3 required"
+    }
+  ],
+  "interpretation": "mel-0-64-64 beats pitch: difference +0.292, Inconclusive (only 1 seed(s); 3 required).",
+  "conclusion": "Inconclusive",
+  "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured."
+}

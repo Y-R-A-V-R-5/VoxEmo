@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SER Lab · Demo</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div id="hero"></div>
+<main>
+  <div class="card"><h2>Try it</h2>
+    <div class="drop">
+      <button id="rec" class="rec">● Record</button>
+      <label class="ghostbtn">Upload audio
+        <input id="file" type="file" accept=".wav,.flac,.ogg,.mp3" hidden></label>
+      <audio id="player" controls hidden></audio>
+    </div>
+    <p class="muted" id="hint">Record a few seconds of speech (microphone needs localhost or HTTPS), or upload a WAV, FLAC, OGG or MP3 file.</p>
+  </div>
+  <div class="card" id="out" hidden>
+    <div class="grid" style="grid-template-columns:minmax(14rem,1fr) 2fr;align-items:center">
+      <div><div class="emoji" id="emo"></div><div class="big" id="label"></div><div class="muted" id="conf"></div><div class="muted" id="lat"></div></div>
+      <div id="bars"></div>
+    </div>
+  </div>
+  <div class="card" id="viz" hidden>
+    <h2>What the model heard</h2>
+    <p class="muted">The loudest 3-second window of your clip. Each tab is one voice feature family the model was trained on; the last tab is the final matrix the network actually receives.</p>
+    <canvas id="wave"></canvas>
+    <div id="tabs" style="margin:.8rem 0"></div>
+    <div class="muted" id="ptitle" style="margin-bottom:.3rem"></div>
+    <canvas id="heat"></canvas>
+  </div>
+  <small class="foot">Trained on acted English speech. Treat predictions on natural conversation with caution.</small>
+</main>
+<script src="/static/app.js"></script>
+<script>
+nav("/");
+$("hero").replaceWith(hero("Speech Emotion Recognition", "A recurrent neural network listens to the audio, turns it into voice features, and predicts one of six emotions."));
+const EMO = {angry:"😠", disgust:"🤢", fearful:"😨", happy:"😄", neutral:"😐", sad:"😢"};
+let recorder, analysis;
+
+function toWav(samples, rate) {
+  const v = new DataView(new ArrayBuffer(44 + samples.length * 2)), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  s(36, "data"); v.setUint32(40, samples.length * 2, true);
+  samples.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return new Blob([v], {type: "audio/wav"});
+}
+function showPanel(p) {
+  document.querySelectorAll("#tabs .pill").forEach((b) => b.classList.toggle("on", b.dataset.id === p.id));
+  $("ptitle").textContent = p.title + " · rows = " + p.dims + " columns, time runs left to right";
+  drawHeat($("heat"), p, analysis.seconds);
+}
+async function run(blob, name) {
+  $("player").src = URL.createObjectURL(blob); $("player").hidden = false;
+  $("hint").textContent = "Analysing…";
+  const body = new FormData(); body.append("file", blob, name);
+  try {
+    const res = await fetch("/predict?explain=true", {method: "POST", body}), d = await res.json();
+    if (!res.ok) throw new Error(d.detail);
+    $("hint").textContent = "Done. Try another clip, or open the other pages to see how the model is built.";
+    $("out").hidden = $("viz").hidden = false;
+    $("emo").textContent = EMO[d.emotion] || "🎙️"; $("label").textContent = d.emotion;
+    $("conf").textContent = "confidence " + pct(d.confidence) + (d.windows > 1 ? ` · averaged over ${d.windows} windows` : "");
+    $("lat").textContent = "inference " + d.latency_ms.total.toFixed(0) + " ms";
+    $("bars").replaceChildren(...Object.entries(d.probabilities).sort((a, b) => b[1] - a[1]).map(([k, p]) =>
+      el("div", {class: "row"}, k, el("div", {class: "track"}, el("div", {class: "bar", style: `width:${p * 100}%`})), pct(p, 0))));
+    analysis = d.analysis; drawWave($("wave"), analysis.waveform_min, analysis.waveform_max);
+    $("tabs").replaceChildren(...analysis.panels.map((p) => el("button", {class: "pill btn", "data-id": p.id, onclick: () => showPanel(p)},
+      p.id === "model_input" ? "model input" : p.id)));
+    showPanel(analysis.panels[0]);
+  } catch (e) { $("hint").textContent = "Error: " + e.message; }
+}
+$("file").onchange = (e) => { const f = e.target.files[0]; if (f) run(f, f.name); };
+$("rec").onclick = async () => {
+  if (recorder?.state === "recording") return recorder.stop();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true}), chunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (e) => chunks.push(e.data);
+    recorder.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop()); $("rec").textContent = "● Record";
+      const ctx = new AudioContext(), a = await ctx.decodeAudioData(await new Blob(chunks).arrayBuffer());
+      run(toWav(a.getChannelData(0), a.sampleRate), "recording.wav"); ctx.close();
+    };
+    recorder.start(); $("rec").textContent = "■ Stop and analyse";
+  } catch (e) { $("hint").textContent = "Microphone unavailable: " + e.message; }
+};
+addEventListener("resize", () => { if (analysis) { drawWave($("wave"), analysis.waveform_min, analysis.waveform_max); showPanel(analysis.panels.find((p) => document.querySelector(`#tabs .on`)?.dataset.id === p.id) || analysis.panels[0]); } });
+</script></body></html>

@@ -1,0 +1,2 @@
+claim,a,b,verdict,a_macro_f1,b_macro_f1,difference,seeds,speaker_mean_difference,ci95_low,ci95_high,test_speakers,reason
+cnn_bigru beats rnn,cnn_bigru,rnn,Inconclusive,0.5665311434264629,0.5043125582006023,0.062218585225860656,1,0.10072829954841803,0.058976367431443376,0.14436757643476666,20,only 1 seed(s); 3 required

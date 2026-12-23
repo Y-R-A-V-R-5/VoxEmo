@@ -1,0 +1,72 @@
+{
+  "id": "RQ2",
+  "research_question": "Do acoustic feature families contribute differently to SER?",
+  "motivation": "Identify where emotional information lives.",
+  "experiment_design": "Each family alone with the fixed rnn baseline.",
+  "variables": "feature family",
+  "evaluation_metrics": "macro-F1, accuracy, per-emotion F1, time",
+  "results": [
+    {
+      "family": "mfcc",
+      "test_macro_f1": 0.5043125582006023,
+      "val_macro_f1": 0.4784050535105222,
+      "feat_dim_out": 40.0,
+      "seeds": 1
+    },
+    {
+      "family": "mel",
+      "test_macro_f1": 0.5145672393408893,
+      "val_macro_f1": 0.5018431341547106,
+      "feat_dim_out": 64.0,
+      "seeds": 1
+    },
+    {
+      "family": "chroma",
+      "test_macro_f1": 0.3825013438596358,
+      "val_macro_f1": 0.3624107633202393,
+      "feat_dim_out": 12.0,
+      "seeds": 1
+    },
+    {
+      "family": "spectral",
+      "test_macro_f1": 0.43342185840811664,
+      "val_macro_f1": 0.40047381853433944,
+      "feat_dim_out": 10.0,
+      "seeds": 1
+    },
+    {
+      "family": "energy",
+      "test_macro_f1": 0.3045227697305681,
+      "val_macro_f1": 0.40875204049057895,
+      "feat_dim_out": 2.0,
+      "seeds": 1
+    },
+    {
+      "family": "pitch",
+      "test_macro_f1": 0.2223628282118438,
+      "val_macro_f1": 0.22612200722447848,
+      "feat_dim_out": 2.0,
+      "seeds": 1
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "mel beats pitch",
+      "a": "mel",
+      "b": "pitch",
+      "verdict": "Inconclusive",
+      "a_macro_f1": 0.5145672393408893,
+      "b_macro_f1": 0.2223628282118438,
+      "difference": 0.2922044111290455,
+      "seeds": 1,
+      "speaker_mean_difference": 0.254194991229472,
+      "ci95_low": 0.20045928452514933,
+      "ci95_high": 0.3116288566522414,
+      "test_speakers": 20,
+      "reason": "only 1 seed(s); 3 required"
+    }
+  ],
+  "interpretation": "mel beats pitch: difference +0.292, Inconclusive (only 1 seed(s); 3 required).",
+  "conclusion": "Inconclusive",
+  "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured. Ranking holds for the rnn baseline only; another architecture could rank families differently."
+}

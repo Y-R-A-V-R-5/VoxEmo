@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SER Lab · Experiments</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<div id="hero"></div>
+<main id="main"></main>
+<script src="/static/app.js"></script>
+<script>
+nav("/results");
+const SUITES = {all: "All", baseline: "Baseline", arch: "Architectures", features: "Feature families", coeffs: "Coefficients", combine: "Combinations"};
+const COLS = [["label", "Run"], ["model", "Model"], ["features", "Features"], ["reduction", "Reduction"], ["feat_dim_out", "Dim"], ["val_macro_f1", "Val F1", pct], ["test_macro_f1", "Test F1", pct],
+  ["test_uar", "UAR", pct], ["unseen_macro_f1", "Unseen F1", pct], ["n_params", "Params", big], ["train_time_s", "Train time", secs], ["time_to_best_s", "To best epoch", secs], ["best_epoch", "Best ep.", (v) => num(v, 0)], ["latency_ms", "ms/clip (arch.)", (v) => num(v, 1)]];
+let rows = [], suite = "all", sortKey = "test_macro_f1", desc = true, baselineF1 = null;
+function render() {
+  const inSuite = (r, s) => (r.suites || "").split(",").includes(s);
+  const view = rows.filter((r) => suite === "all" || inSuite(r, suite)).sort((a, b) => ((a[sortKey] ?? -1e18) > (b[sortKey] ?? -1e18) ? 1 : -1) * (desc ? -1 : 1));
+  const ref = rows.find((r) => inSuite(r, "baseline"));
+  baselineF1 = ref ? ref.test_macro_f1 : null;
+  $("pills").replaceChildren(...Object.entries(SUITES).map(([k, t]) => el("button", {class: "pill btn" + (k === suite ? " on" : ""), onclick: () => { suite = k; render(); }}, t)));
+  $("bars").replaceChildren(...view.filter((r) => r.test_macro_f1 != null).map((r) => el("div", {class: "row", style: "grid-template-columns:14rem 1fr 3.6rem"},
+    el("span", {title: r.label, style: "overflow:hidden;text-overflow:ellipsis;white-space:nowrap"}, r.label),
+    el("div", {class: "track"}, el("div", {class: "bar" + (inSuite(r, "baseline") ? " base" : ""), style: `width:${r.test_macro_f1 * 100}%`})), pct(r.test_macro_f1))));
+  $("tbl").replaceChildren(el("thead", {}, el("tr", {}, COLS.map(([k, t]) => el("th", {onclick: () => { desc = k === sortKey ? !desc : true; sortKey = k; render(); }}, t + (k === sortKey ? (desc ? " ▾" : " ▴") : ""))))),
+    el("tbody", {}, view.map((r) => el("tr", {}, COLS.map(([k, , f]) => el("td", {}, f ? f(r[k]) : (r[k] ?? "–")))))));
+  $("note").textContent = baselineF1 != null ? `Baseline (orange) test macro-F1: ${pct(baselineF1)}. One fixed speaker split is used for every run. A difference smaller than the run-to-run spread is not a real difference.` : "";
+}
+getJSON("/api/results").then((d) => {
+  $("hero").replaceWith(hero("Experiments", "Every comparison changes one thing relative to the baseline: the architecture, the feature family, the coefficient range, or how features are combined and reduced."));
+  const main = $("main");
+  if (!d.rows.length) return main.append(el("div", {class: "card notice"}, "No comparison table found. Run ", el("code", {}, "python benchmark.py all"), " and then ", el("code", {}, "python deploy.py --export"), "."));
+  rows = d.rows;
+  main.append(el("div", {class: "card"}, el("div", {id: "pills"}), el("p", {class: "muted", id: "note"}), el("div", {id: "bars"})),
+    el("div", {class: "card"}, el("h2", {}, "Full table (click a header to sort)"), el("div", {class: "scroll"}, el("table", {id: "tbl"}))));
+  render();
+}).catch((e) => ($("main").textContent = "Could not load results: " + e.message));
+</script></body></html>

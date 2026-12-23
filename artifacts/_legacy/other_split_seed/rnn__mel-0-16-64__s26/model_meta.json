@@ -1,0 +1,7 @@
+{
+  "input_size": 16,
+  "feature_dim_in": 16,
+  "num_classes": 6,
+  "n_params": 19462,
+  "ckpt_mb": 0.08
+}

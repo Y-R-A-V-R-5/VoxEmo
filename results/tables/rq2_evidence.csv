@@ -1,0 +1,2 @@
+claim,a,b,verdict,a_macro_f1,b_macro_f1,difference,seeds,speaker_mean_difference,ci95_low,ci95_high,test_speakers,reason
+mel-0-64-64 beats pitch,mel-0-64-64,pitch,Inconclusive,0.5145672393408893,0.2223628282118438,0.2922044111290455,1,0.254194991229472,0.20045928452514933,0.3116288566522414,20,only 1 seed(s); 3 required

@@ -1,0 +1,10 @@
+{
+  "specs": [
+    "mfcc-0/40/40"
+  ],
+  "dim_in": 40,
+  "dim_after_filters": 40,
+  "dim_out": 40,
+  "pca": false,
+  "dropped": []
+}

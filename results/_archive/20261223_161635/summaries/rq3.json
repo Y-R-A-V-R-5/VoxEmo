@@ -1,0 +1,93 @@
+{
+  "id": "RQ3",
+  "research_question": "Does increasing coefficient count consistently improve recognition?",
+  "motivation": "Avoid cost without benefit.",
+  "experiment_design": "MFCC 13/20/40, plus c0 removal, high-order only and mel band slices.",
+  "variables": "coefficient count/range",
+  "evaluation_metrics": "macro-F1, accuracy, training time, input dimension",
+  "results": [
+    {
+      "spec": "mfcc-0/13/40",
+      "feat_dim_out": 13.0,
+      "test_macro_f1": 0.3225428671669944,
+      "seeds": 1
+    },
+    {
+      "spec": "mfcc-0/20/40",
+      "feat_dim_out": 20.0,
+      "test_macro_f1": 0.509310059490253,
+      "seeds": 1
+    },
+    {
+      "spec": "mfcc-0/40/40",
+      "feat_dim_out": 40.0,
+      "test_macro_f1": 0.5043125582006023,
+      "seeds": 1
+    },
+    {
+      "spec": "mfcc-1/13/40",
+      "feat_dim_out": 12.0,
+      "test_macro_f1": 0.38433545169188194,
+      "seeds": 1
+    },
+    {
+      "spec": "mfcc-13/40/40",
+      "feat_dim_out": 27.0,
+      "test_macro_f1": 0.3984954680489932,
+      "seeds": 1
+    },
+    {
+      "spec": "mel-0/16/64",
+      "feat_dim_out": 16.0,
+      "test_macro_f1": 0.4602232781477283,
+      "seeds": 1
+    },
+    {
+      "spec": "mel-32/64/64",
+      "feat_dim_out": 32.0,
+      "test_macro_f1": 0.30900552223562644,
+      "seeds": 1
+    },
+    {
+      "spec": "mel-0/64/64",
+      "feat_dim_out": 64.0,
+      "test_macro_f1": 0.5145672393408893,
+      "seeds": 1
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "mfcc-0/20/40 beats mfcc-0/13/40",
+      "a": "mfcc-0/20/40",
+      "b": "mfcc-0/13/40",
+      "verdict": "Inconclusive",
+      "a_macro_f1": 0.509310059490253,
+      "b_macro_f1": 0.3225428671669944,
+      "difference": 0.1867671923232586,
+      "seeds": 1,
+      "speaker_mean_difference": 0.04166951492155334,
+      "ci95_low": 0.0007608941303257783,
+      "ci95_high": 0.09226314769412071,
+      "test_speakers": 20,
+      "reason": "only 1 seed(s); 3 required"
+    },
+    {
+      "claim": "mfcc-0/40/40 beats mfcc-0/20/40",
+      "a": "mfcc-0/40/40",
+      "b": "mfcc-0/20/40",
+      "verdict": "Inconclusive",
+      "a_macro_f1": 0.5043125582006023,
+      "b_macro_f1": 0.509310059490253,
+      "difference": -0.004997501289650708,
+      "seeds": 1,
+      "speaker_mean_difference": -0.02365864852633874,
+      "ci95_low": -0.057282997607671755,
+      "ci95_high": 0.008089055821127414,
+      "test_speakers": 20,
+      "reason": "only 1 seed(s); 3 required"
+    }
+  ],
+  "interpretation": "mfcc-0/20/40 beats mfcc-0/13/40: difference +0.187, Inconclusive (only 1 seed(s); 3 required). mfcc-0/40/40 beats mfcc-0/20/40: difference -0.005, Inconclusive (only 1 seed(s); 3 required).",
+  "conclusion": "Inconclusive",
+  "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured. Only three MFCC counts; early stopping confounds training time."
+}

@@ -1,0 +1,2 @@
+claim,a,b,verdict,a_macro_f1,b_macro_f1,difference,seeds,speaker_mean_difference,ci95_low,ci95_high,test_speakers,reason
+bigru is within 0.02 of cnn_bigru,bigru,cnn_bigru,Inconclusive,0.5597602408065112,0.5665311434264629,-0.006770902619951724,1,-0.021703942220878705,-0.0502943594990264,0.007839959613783382,20,only 1 seed(s); 3 required

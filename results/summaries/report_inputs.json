@@ -1,0 +1,624 @@
+{
+  "generated": "20261223_162314",
+  "baseline_seeds": 1,
+  "selected_model": "cnn_bigru__s42",
+  "lodo_executed": false,
+  "questions": [
+    {
+      "id": "RQ1",
+      "research_question": "Which architecture gives the best balance between recognition performance and computational cost?",
+      "motivation": "A small gain in F1 may not justify more parameters, latency or training time.",
+      "experiment_design": "Same features (mfcc-0/40/40), same speaker-independent split, seeds 42, 123, 26.",
+      "variables": "Architecture",
+      "evaluation_metrics": "Accuracy, macro/weighted-F1, precision, recall, per-class F1, parameters, size, latency, training time.",
+      "results": [
+        {
+          "variant": "cnn_bilstm",
+          "test_macro_f1": 0.5904574610240697,
+          "test_f1_std": NaN,
+          "test_uar": 0.5943946449148138,
+          "test_accuracy": 0.5949030049448459,
+          "val_macro_f1": 0.5495023049921225,
+          "seeds": 1
+        },
+        {
+          "variant": "cnn_bigru",
+          "test_macro_f1": 0.5665311434264629,
+          "test_f1_std": NaN,
+          "test_uar": 0.5684234632119606,
+          "test_accuracy": 0.5694180296690757,
+          "val_macro_f1": 0.55516612921739,
+          "seeds": 1
+        },
+        {
+          "variant": "bigru",
+          "test_macro_f1": 0.5597602408065112,
+          "test_f1_std": NaN,
+          "test_uar": 0.5623075720730053,
+          "test_accuracy": 0.5610498288322556,
+          "val_macro_f1": 0.5480416870446291,
+          "seeds": 1
+        },
+        {
+          "variant": "bilstm",
+          "test_macro_f1": 0.5243889582108702,
+          "test_f1_std": NaN,
+          "test_uar": 0.5239737480143801,
+          "test_accuracy": 0.5230125523012552,
+          "val_macro_f1": 0.5252855512464495,
+          "seeds": 1
+        },
+        {
+          "variant": "deep_rnn",
+          "test_macro_f1": 0.5111845736712848,
+          "test_f1_std": NaN,
+          "test_uar": 0.5222098632148686,
+          "test_accuracy": 0.5203499429440852,
+          "val_macro_f1": 0.5009235695259205,
+          "seeds": 1
+        },
+        {
+          "variant": "rnn",
+          "test_macro_f1": 0.5043125582006023,
+          "test_f1_std": NaN,
+          "test_uar": 0.5098663046204512,
+          "test_accuracy": 0.5074172689235451,
+          "val_macro_f1": 0.4784050535105222,
+          "seeds": 1
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "cnn_bigru beats rnn",
+          "a": "cnn_bigru",
+          "b": "rnn",
+          "verdict": "Inconclusive",
+          "a_macro_f1": 0.5665311434264629,
+          "b_macro_f1": 0.5043125582006023,
+          "difference": 0.062218585225860656,
+          "seeds": 1,
+          "speaker_mean_difference": 0.10072829954841803,
+          "ci95_low": 0.058976367431443376,
+          "ci95_high": 0.14436757643476666,
+          "test_speakers": 20,
+          "reason": "only 1 seed(s); 3 required"
+        },
+        {
+          "claim": "bigru is within 0.02 of cnn_bigru",
+          "a": "bigru",
+          "b": "cnn_bigru",
+          "verdict": "Inconclusive",
+          "a_macro_f1": 0.5597602408065112,
+          "b_macro_f1": 0.5665311434264629,
+          "difference": -0.006770902619951724,
+          "seeds": 1,
+          "speaker_mean_difference": -0.021703942220878705,
+          "ci95_low": -0.0502943594990264,
+          "ci95_high": 0.007839959613783382,
+          "test_speakers": 20,
+          "reason": "only 1 seed(s); 3 required"
+        }
+      ],
+      "interpretation": "cnn_bigru beats rnn: difference +0.062, Inconclusive (only 1 seed(s); 3 required). bigru is within 0.02 of cnn_bigru: difference -0.007, Inconclusive (only 1 seed(s); 3 required).",
+      "conclusion": "Inconclusive",
+      "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured."
+    },
+    {
+      "id": "RQ2",
+      "research_question": "Do feature families contribute differently to recognition, and does that differ by emotion and corpus?",
+      "motivation": "Shows which information carries emotion and which families may complement each other.",
+      "experiment_design": "Fixed rnn; each family alone; same split and seeds.",
+      "variables": "Feature family",
+      "evaluation_metrics": "Accuracy, macro/weighted-F1, per-emotion F1, training time, extraction time.",
+      "results": {
+        "mfcc-0-40-40": {
+          "val_macro_f1": 0.4784050535105222,
+          "test_macro_f1": 0.5043125582006023,
+          "seeds": 1
+        },
+        "mel-0-64-64": {
+          "val_macro_f1": 0.5018431341547106,
+          "test_macro_f1": 0.5145672393408893,
+          "seeds": 1
+        },
+        "chroma-0-12-12": {
+          "val_macro_f1": 0.3624107633202393,
+          "test_macro_f1": 0.3825013438596358,
+          "seeds": 1
+        },
+        "spectral": {
+          "val_macro_f1": 0.40047381853433944,
+          "test_macro_f1": 0.43342185840811664,
+          "seeds": 1
+        },
+        "energy": {
+          "val_macro_f1": 0.40875204049057895,
+          "test_macro_f1": 0.3045227697305681,
+          "seeds": 1
+        },
+        "pitch": {
+          "val_macro_f1": 0.22612200722447848,
+          "test_macro_f1": 0.2223628282118438,
+          "seeds": 1
+        }
+      },
+      "evidence": [
+        {
+          "claim": "mel-0-64-64 beats pitch",
+          "a": "mel-0-64-64",
+          "b": "pitch",
+          "verdict": "Inconclusive",
+          "a_macro_f1": 0.5145672393408893,
+          "b_macro_f1": 0.2223628282118438,
+          "difference": 0.2922044111290455,
+          "seeds": 1,
+          "speaker_mean_difference": 0.254194991229472,
+          "ci95_low": 0.20045928452514933,
+          "ci95_high": 0.3116288566522414,
+          "test_speakers": 20,
+          "reason": "only 1 seed(s); 3 required"
+        }
+      ],
+      "interpretation": "mel-0-64-64 beats pitch: difference +0.292, Inconclusive (only 1 seed(s); 3 required).",
+      "conclusion": "Inconclusive",
+      "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured."
+    },
+    {
+      "id": "RQ3",
+      "research_question": "Do model architectures differ in accuracy, efficiency, and per-emotion/per-corpus generalization?",
+      "motivation": "Evaluates whether alternative architectures improve speaker-independent SER over the rnn baseline.",
+      "experiment_design": "Fixed mfcc features; vary architecture; same split and seeds.",
+      "variables": "Model architecture",
+      "evaluation_metrics": "Accuracy, macro/weighted-F1, UAR, per-emotion F1, training time, time to best epoch.",
+      "results": {
+        "rnn": {
+          "val_macro_f1": 0.4784050535105222,
+          "test_macro_f1": 0.5043125582006023,
+          "seeds": 1
+        },
+        "deep_rnn": {
+          "val_macro_f1": 0.5009235695259205,
+          "test_macro_f1": 0.5111845736712848,
+          "seeds": 1
+        },
+        "bilstm": {
+          "val_macro_f1": 0.5252855512464495,
+          "test_macro_f1": 0.5243889582108702,
+          "seeds": 1
+        },
+        "bigru": {
+          "val_macro_f1": 0.5480416870446291,
+          "test_macro_f1": 0.5597602408065112,
+          "seeds": 1
+        },
+        "cnn_bilstm": {
+          "val_macro_f1": 0.5495023049921225,
+          "test_macro_f1": 0.5904574610240697,
+          "seeds": 1
+        },
+        "cnn_bigru": {
+          "val_macro_f1": 0.55516612921739,
+          "test_macro_f1": 0.5665311434264629,
+          "seeds": 1
+        }
+      },
+      "evidence": [
+        {
+          "claim": "cnn_bigru beats rnn",
+          "a": "cnn_bigru",
+          "b": "rnn",
+          "verdict": "Inconclusive",
+          "a_macro_f1": 0.5665311434264629,
+          "b_macro_f1": 0.5043125582006023,
+          "difference": 0.062218585225860656,
+          "seeds": 1,
+          "speaker_mean_difference": 0.10072829954841803,
+          "ci95_low": 0.058976367431443376,
+          "ci95_high": 0.14436757643476666,
+          "test_speakers": 20,
+          "reason": "only 1 seed(s); 3 required"
+        }
+      ],
+      "interpretation": "cnn_bigru beats rnn: difference +0.062, Inconclusive (only 1 seed(s); 3 required).",
+      "conclusion": "Inconclusive",
+      "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured."
+    },
+    {
+      "id": "RQ4",
+      "research_question": "Does combining feature families improve recognition?",
+      "motivation": "Test for complementary information.",
+      "experiment_design": "Best combination against best single family, both chosen on validation.",
+      "variables": "feature set",
+      "evaluation_metrics": "macro-F1, dimension, time",
+      "results": [
+        {
+          "variant": "all6_raw",
+          "feat_dim_out": 130.0,
+          "n_params": 34054.0,
+          "train_time_s": 27.926010200055316,
+          "time_to_best_s": 19.125703099998645,
+          "test_macro_f1": 0.5090996360327149,
+          "extraction_ms": 58.1486999290064,
+          "feat_dim_out_vs_raw": 0.0,
+          "n_params_vs_raw": 0.0,
+          "train_time_s_vs_raw": 0.0,
+          "time_to_best_s_vs_raw": 0.0,
+          "test_macro_f1_vs_raw": 0.0,
+          "extraction_ms_vs_raw": 0.0
+        },
+        {
+          "variant": "all6_corr0.90",
+          "feat_dim_out": 68.0,
+          "n_params": 26118.0,
+          "train_time_s": 42.13750759989489,
+          "time_to_best_s": 34.80545460002031,
+          "test_macro_f1": 0.5292993071023205,
+          "extraction_ms": 58.1486999290064,
+          "feat_dim_out_vs_raw": -62.0,
+          "n_params_vs_raw": -7936.0,
+          "train_time_s_vs_raw": 14.211497399839573,
+          "time_to_best_s_vs_raw": 15.679751500021666,
+          "test_macro_f1_vs_raw": 0.02019967106960563,
+          "extraction_ms_vs_raw": 0.0
+        },
+        {
+          "variant": "all6_pca0.95",
+          "feat_dim_out": 37.0,
+          "n_params": 22150.0,
+          "train_time_s": 26.254470499930903,
+          "time_to_best_s": 19.14280080003664,
+          "test_macro_f1": 0.5087566820068551,
+          "extraction_ms": 58.1486999290064,
+          "feat_dim_out_vs_raw": -93.0,
+          "n_params_vs_raw": -11904.0,
+          "train_time_s_vs_raw": -1.6715397001244128,
+          "time_to_best_s_vs_raw": 0.01709770003799349,
+          "test_macro_f1_vs_raw": -0.0003429540258598207,
+          "extraction_ms_vs_raw": 0.0
+        },
+        {
+          "variant": "all5_compact",
+          "feat_dim_out": 39.0,
+          "n_params": 22406.0,
+          "train_time_s": 36.37485299992841,
+          "time_to_best_s": 28.094588400330395,
+          "test_macro_f1": 0.5302467706512674,
+          "extraction_ms": 56.42536658948908,
+          "feat_dim_out_vs_raw": -91.0,
+          "n_params_vs_raw": -11648.0,
+          "train_time_s_vs_raw": 8.448842799873091,
+          "time_to_best_s_vs_raw": 8.968885300331749,
+          "test_macro_f1_vs_raw": 0.021147134618552443,
+          "extraction_ms_vs_raw": -1.7233333395173176
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "all5_compact beats single:mel",
+          "a": "all5_compact",
+          "b": "single:mel",
+          "verdict": "Inconclusive",
+          "a_macro_f1": 0.5302467706512674,
+          "b_macro_f1": 0.5145672393408893,
+          "difference": 0.015679531310378025,
+          "seeds": 1,
+          "speaker_mean_difference": 0.03425703646154918,
+          "ci95_low": -0.008000399069813046,
+          "ci95_high": 0.08224150052650217,
+          "test_speakers": 20,
+          "reason": "only 1 seed(s); 3 required"
+        }
+      ],
+      "interpretation": "all5_compact beats single:mel: difference +0.016, Inconclusive (only 1 seed(s); 3 required).",
+      "conclusion": "Inconclusive",
+      "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured. No two-family combinations were run."
+    },
+    {
+      "id": "RQ5",
+      "research_question": "Can redundant features be removed without substantial loss?",
+      "motivation": "Save cost without losing information.",
+      "experiment_design": "Correlation filter, PCA and a hand-picked compact set against all6_raw.",
+      "variables": "reduction method",
+      "evaluation_metrics": "macro-F1, dimension, parameters, time",
+      "results": [
+        {
+          "variant": "all6_raw",
+          "feat_dim_out": 130.0,
+          "n_params": 34054.0,
+          "train_time_s": 27.926010200055316,
+          "time_to_best_s": 19.125703099998645,
+          "test_macro_f1": 0.5090996360327149,
+          "extraction_ms": 58.1486999290064,
+          "feat_dim_out_vs_raw": 0.0,
+          "n_params_vs_raw": 0.0,
+          "train_time_s_vs_raw": 0.0,
+          "time_to_best_s_vs_raw": 0.0,
+          "test_macro_f1_vs_raw": 0.0,
+          "extraction_ms_vs_raw": 0.0
+        },
+        {
+          "variant": "all6_corr0.90",
+          "feat_dim_out": 68.0,
+          "n_params": 26118.0,
+          "train_time_s": 42.13750759989489,
+          "time_to_best_s": 34.80545460002031,
+          "test_macro_f1": 0.5292993071023205,
+          "extraction_ms": 58.1486999290064,
+          "feat_dim_out_vs_raw": -62.0,
+          "n_params_vs_raw": -7936.0,
+          "train_time_s_vs_raw": 14.211497399839573,
+          "time_to_best_s_vs_raw": 15.679751500021666,
+          "test_macro_f1_vs_raw": 0.02019967106960563,
+          "extraction_ms_vs_raw": 0.0
+        },
+        {
+          "variant": "all6_pca0.95",
+          "feat_dim_out": 37.0,
+          "n_params": 22150.0,
+          "train_time_s": 26.254470499930903,
+          "time_to_best_s": 19.14280080003664,
+          "test_macro_f1": 0.5087566820068551,
+          "extraction_ms": 58.1486999290064,
+          "feat_dim_out_vs_raw": -93.0,
+          "n_params_vs_raw": -11904.0,
+          "train_time_s_vs_raw": -1.6715397001244128,
+          "time_to_best_s_vs_raw": 0.01709770003799349,
+          "test_macro_f1_vs_raw": -0.0003429540258598207,
+          "extraction_ms_vs_raw": 0.0
+        },
+        {
+          "variant": "all5_compact",
+          "feat_dim_out": 39.0,
+          "n_params": 22406.0,
+          "train_time_s": 36.37485299992841,
+          "time_to_best_s": 28.094588400330395,
+          "test_macro_f1": 0.5302467706512674,
+          "extraction_ms": 56.42536658948908,
+          "feat_dim_out_vs_raw": -91.0,
+          "n_params_vs_raw": -11648.0,
+          "train_time_s_vs_raw": 8.448842799873091,
+          "time_to_best_s_vs_raw": 8.968885300331749,
+          "test_macro_f1_vs_raw": 0.021147134618552443,
+          "extraction_ms_vs_raw": -1.7233333395173176
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "all6_corr0.90 is within 0.02 of all6_raw",
+          "a": "all6_corr0.90",
+          "b": "all6_raw",
+          "verdict": "Inconclusive",
+          "a_macro_f1": 0.5292993071023205,
+          "b_macro_f1": 0.5090996360327149,
+          "difference": 0.02019967106960563,
+          "seeds": 1,
+          "speaker_mean_difference": 0.022268307170760622,
+          "ci95_low": -0.005854057393473921,
+          "ci95_high": 0.051212040143737356,
+          "test_speakers": 20,
+          "reason": "only 1 seed(s); 3 required"
+        },
+        {
+          "claim": "all6_pca0.95 is within 0.02 of all6_raw",
+          "a": "all6_pca0.95",
+          "b": "all6_raw",
+          "verdict": "Inconclusive",
+          "a_macro_f1": 0.5087566820068551,
+          "b_macro_f1": 0.5090996360327149,
+          "difference": -0.0003429540258598207,
+          "seeds": 1,
+          "speaker_mean_difference": 0.021604232734678992,
+          "ci95_low": -0.001013198304660157,
+          "ci95_high": 0.044660777748482566,
+          "test_speakers": 20,
+          "reason": "only 1 seed(s); 3 required"
+        },
+        {
+          "claim": "all5_compact is within 0.02 of all6_raw",
+          "a": "all5_compact",
+          "b": "all6_raw",
+          "verdict": "Inconclusive",
+          "a_macro_f1": 0.5302467706512674,
+          "b_macro_f1": 0.5090996360327149,
+          "difference": 0.021147134618552443,
+          "seeds": 1,
+          "speaker_mean_difference": 0.030758049959131655,
+          "ci95_low": -0.009528119859753523,
+          "ci95_high": 0.07114539979757935,
+          "test_speakers": 20,
+          "reason": "only 1 seed(s); 3 required"
+        }
+      ],
+      "interpretation": "all6_corr0.90 is within 0.02 of all6_raw: difference +0.020, Inconclusive (only 1 seed(s); 3 required). all6_pca0.95 is within 0.02 of all6_raw: difference -0.000, Inconclusive (only 1 seed(s); 3 required). all5_compact is within 0.02 of all6_raw: difference +0.021, Inconclusive (only 1 seed(s); 3 required).",
+      "conclusion": "Inconclusive",
+      "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured. Post-extraction filters do not reduce extraction time; inference latency per feature set was not measured."
+    },
+    {
+      "id": "RQ6",
+      "research_question": "Does recognition differ across emotions?",
+      "motivation": "Average scores hide weak classes.",
+      "experiment_design": "Per-class scores and confusions of the selected model.",
+      "variables": "emotion category",
+      "evaluation_metrics": "precision, recall, F1, confusion",
+      "results": [
+        {
+          "index": "angry",
+          "precision": 0.5424354243542435,
+          "recall": 0.6636568848758465,
+          "f1": 0.5969543147208122,
+          "support": 443
+        },
+        {
+          "index": "disgust",
+          "precision": 0.5845511482254697,
+          "recall": 0.6320541760722348,
+          "f1": 0.6073752711496746,
+          "support": 443
+        },
+        {
+          "index": "fearful",
+          "precision": 0.8078602620087336,
+          "recall": 0.417607223476298,
+          "f1": 0.5505952380952381,
+          "support": 443
+        },
+        {
+          "index": "happy",
+          "precision": 0.5552884615384616,
+          "recall": 0.5214446952595937,
+          "f1": 0.5378346915017462,
+          "support": 443
+        },
+        {
+          "index": "neutral",
+          "precision": 0.5981873111782477,
+          "recall": 0.4782608695652174,
+          "f1": 0.5315436241610738,
+          "support": 414
+        },
+        {
+          "index": "sad",
+          "precision": 0.4889240506329114,
+          "recall": 0.6975169300225733,
+          "f1": 0.5748837209302325,
+          "support": 443
+        }
+      ],
+      "evidence": [],
+      "interpretation": "Best-to-worst per-emotion F1 gap of the selected model: 0.076 (1 seed(s)). Hardest: neutral; easiest: disgust.",
+      "conclusion": "Inconclusive",
+      "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured. Rule used: a best-to-worst F1 gap above 0.10 with at least 3 seeds."
+    },
+    {
+      "id": "RQ7",
+      "research_question": "How does performance change on an unseen dataset?",
+      "motivation": "Deployment data differ from training corpora.",
+      "experiment_design": "Train on three corpora, test on the fourth.",
+      "variables": "held-out corpus",
+      "evaluation_metrics": "unseen macro-F1",
+      "results": [],
+      "evidence": [],
+      "interpretation": "LODO was not executed.",
+      "conclusion": "Inconclusive",
+      "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured. Hypothesis: unseen-corpus macro-F1 is more than 0.02 below in-domain test macro-F1."
+    },
+    {
+      "id": "RQ8",
+      "research_question": "Which model best balances performance, complexity and generalisation?",
+      "motivation": "A single metric is not enough.",
+      "experiment_design": "Validation-based selection, reviewed against cost and LODO.",
+      "variables": "all configurations",
+      "evaluation_metrics": "validation and test macro-F1, parameters, latency, training time, LODO",
+      "results": [
+        {
+          "exp_id": "cnn_bigru__s42",
+          "label": "cnn_bigru \u00b7 mfcc",
+          "val_macro_f1": 0.55516612921739,
+          "test_macro_f1": 0.5665311434264629,
+          "unseen_macro_f1": NaN,
+          "n_params": 528966.0,
+          "size_mb": 2.116,
+          "latency_ms": 6.513300002552569,
+          "train_time_s": 24.3215354999993,
+          "runs": 1,
+          "selected": true
+        },
+        {
+          "exp_id": "cnn_bilstm__s42",
+          "label": "cnn_bilstm \u00b7 mfcc",
+          "val_macro_f1": 0.5495023049921225,
+          "test_macro_f1": 0.5904574610240697,
+          "unseen_macro_f1": NaN,
+          "n_params": 693830.0,
+          "size_mb": 2.775,
+          "latency_ms": 2.052200026810169,
+          "train_time_s": 26.03238250000868,
+          "runs": 1,
+          "selected": false
+        },
+        {
+          "exp_id": "bigru__s42",
+          "label": "bigru \u00b7 mfcc",
+          "val_macro_f1": 0.5480416870446291,
+          "test_macro_f1": 0.5597602408065112,
+          "unseen_macro_f1": NaN,
+          "n_params": 428550.0,
+          "size_mb": 1.714,
+          "latency_ms": 12.140600010752678,
+          "train_time_s": 43.41070500004571,
+          "runs": 1,
+          "selected": false
+        },
+        {
+          "exp_id": "bilstm__s42",
+          "label": "bilstm \u00b7 mfcc",
+          "val_macro_f1": 0.5252855512464495,
+          "test_macro_f1": 0.5243889582108702,
+          "unseen_macro_f1": NaN,
+          "n_params": 570886.0,
+          "size_mb": 2.284,
+          "latency_ms": 2.931400027591735,
+          "train_time_s": 73.03677920007613,
+          "runs": 1,
+          "selected": false
+        },
+        {
+          "exp_id": "rnn__mfcc-0-13-40+chroma+spectral+energy+pitch__s42",
+          "label": "rnn \u00b7 mfcc-0-13-40+chroma+spectral+energy+pitch",
+          "val_macro_f1": 0.5045528174521129,
+          "test_macro_f1": 0.5302467706512674,
+          "unseen_macro_f1": NaN,
+          "n_params": 22406.0,
+          "size_mb": 0.09,
+          "latency_ms": NaN,
+          "train_time_s": 36.37485299992841,
+          "runs": 1,
+          "selected": false
+        },
+        {
+          "exp_id": "rnn__mel__s42",
+          "label": "rnn \u00b7 mel",
+          "val_macro_f1": 0.5018431341547106,
+          "test_macro_f1": 0.5145672393408893,
+          "unseen_macro_f1": NaN,
+          "n_params": 25606.0,
+          "size_mb": 0.09,
+          "latency_ms": NaN,
+          "train_time_s": 37.40776440000627,
+          "runs": 1,
+          "selected": false
+        },
+        {
+          "exp_id": "deep_rnn__s42",
+          "label": "deep_rnn \u00b7 mfcc",
+          "val_macro_f1": 0.5009235695259205,
+          "test_macro_f1": 0.5111845736712848,
+          "unseen_macro_f1": NaN,
+          "n_params": 88582.0,
+          "size_mb": 0.354,
+          "latency_ms": 3.072550054639578,
+          "train_time_s": 116.24175379995722,
+          "runs": 1,
+          "selected": false
+        },
+        {
+          "exp_id": "rnn__all6__corr0.9__s42",
+          "label": "rnn \u00b7 all6 \u00b7 corr0.9",
+          "val_macro_f1": 0.4985497102130889,
+          "test_macro_f1": 0.5292993071023205,
+          "unseen_macro_f1": NaN,
+          "n_params": 26118.0,
+          "size_mb": 0.09,
+          "latency_ms": NaN,
+          "train_time_s": 42.13750759989489,
+          "runs": 1,
+          "selected": false
+        }
+      ],
+      "evidence": [],
+      "interpretation": "Selected on validation macro-F1: cnn_bigru__s42. Provisional until every candidate has 3 seeds and LODO has run.",
+      "conclusion": "Inconclusive",
+      "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "RQ6",
+  "research_question": "Does recognition differ across emotions?",
+  "motivation": "Average scores hide weak classes.",
+  "experiment_design": "Per-class scores and confusions of the selected model.",
+  "variables": "emotion category",
+  "evaluation_metrics": "precision, recall, F1, confusion",
+  "results": [
+    {
+      "index": "angry",
+      "precision": 0.5424354243542435,
+      "recall": 0.6636568848758465,
+      "f1": 0.5969543147208122,
+      "support": 443
+    },
+    {
+      "index": "disgust",
+      "precision": 0.5845511482254697,
+      "recall": 0.6320541760722348,
+      "f1": 0.6073752711496746,
+      "support": 443
+    },
+    {
+      "index": "fearful",
+      "precision": 0.8078602620087336,
+      "recall": 0.417607223476298,
+      "f1": 0.5505952380952381,
+      "support": 443
+    },
+    {
+      "index": "happy",
+      "precision": 0.5552884615384616,
+      "recall": 0.5214446952595937,
+      "f1": 0.5378346915017462,
+      "support": 443
+    },
+    {
+      "index": "neutral",
+      "precision": 0.5981873111782477,
+      "recall": 0.4782608695652174,
+      "f1": 0.5315436241610738,
+      "support": 414
+    },
+    {
+      "index": "sad",
+      "precision": 0.4889240506329114,
+      "recall": 0.6975169300225733,
+      "f1": 0.5748837209302325,
+      "support": 443
+    }
+  ],
+  "evidence": [],
+  "interpretation": "Best-to-worst per-emotion F1 gap of the selected model: 0.076 (1 seed(s)). Hardest: neutral; easiest: disgust.",
+  "conclusion": "Inconclusive",
+  "limitations": "Acted English speech only; one fixed speaker split; TESS and SAVEE have very few speakers; training times come from one machine; memory and FLOPs not measured. Rule used: a best-to-worst F1 gap above 0.10 with at least 3 seeds."
+}
